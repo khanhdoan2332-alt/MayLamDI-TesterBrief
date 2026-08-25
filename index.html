@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maylamdi — Tester Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:      #121f25;
+    --yellow:  #fff73f;
+    --orange:  #feaa01;
+    --pink:    #ff8ae7;
+    --magenta: #fd39e4;
+    --green:   #1dd851;
+    --blue:    #4ca0fe;
+    --cream:   #fffded;
+    --dim:     #a9b3ae;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  body{
+    background-color: var(--bg);
+    background-image: radial-gradient(circle at 1px 1px, rgba(255,253,237,0.09) 1px, transparent 0);
+    background-size: 16px 16px;
+    color: var(--cream);
+    font-family:'Be Vietnam Pro', sans-serif;
+    min-height:100vh;
+    padding: 30px 18px 90px;
+  }
+
+  /* language switching: default vi visible, en hidden */
+  [data-lang="en"]{ display:none; }
+  body.lang-en [data-lang="en"]{ display:inline; }
+  body.lang-en [data-lang="en"].block{ display:block; }
+  body.lang-en [data-lang="vi"]{ display:none; }
+  [data-lang="vi"].block{ display:block; }
+
+  .glow-a{
+    position:fixed; top:-160px; right:-160px; width:420px; height:420px;
+    background: radial-gradient(circle, rgba(253,57,228,0.20), transparent 65%);
+    pointer-events:none; z-index:0;
+  }
+  .glow-b{
+    position:fixed; bottom:-180px; left:-160px; width:420px; height:420px;
+    background: radial-gradient(circle, rgba(254,170,1,0.14), transparent 65%);
+    pointer-events:none; z-index:0;
+  }
+
+  .wrap{ max-width: 760px; margin:0 auto; position:relative; z-index:1; }
+
+  /* ===== HEADER ===== */
+  header{
+    display:flex; align-items:center; justify-content:space-between;
+    flex-wrap:wrap; gap:12px;
+    margin-bottom: 34px;
+  }
+  .brand-name{
+    font-family:'Bagel Fat One', cursive; font-size:23px; color:var(--pink);
+    letter-spacing:0.01em;
+  }
+  .header-right{ display:flex; align-items:center; gap:10px; }
+
+  .lang-toggle{
+    display:flex; border:1.5px solid rgba(255,253,237,0.25); border-radius:100px;
+    padding:3px; gap:2px;
+  }
+  .lang-btn{
+    font-family:'Be Vietnam Pro'; font-weight:700; font-size:11px; letter-spacing:0.06em;
+    color: var(--dim); background:transparent; border:none; cursor:pointer;
+    border-radius:100px; padding:6px 13px;
+  }
+  .lang-btn.active{ background: var(--yellow); color: var(--bg); }
+
+  .badge{
+    font-family:'Be Vietnam Pro'; font-size:11px; font-weight:700; letter-spacing:0.09em;
+    text-transform:uppercase; color:var(--yellow);
+    border:1.5px solid var(--yellow); border-radius:100px;
+    padding:7px 16px; white-space:nowrap;
+  }
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    padding: 34px 26px 30px;
+    border-radius: 24px;
+    border:1.5px solid rgba(255,138,231,0.35);
+    background: rgba(255,253,237,0.03);
+    margin-bottom: 30px;
+  }
+  .eyebrow{
+    font-size:11.5px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--green); margin-bottom:16px;
+  }
+  .hero h1{
+    font-weight:800; font-size: clamp(22px, 5vw, 27px); line-height:1.35;
+    max-width: 520px; color: var(--cream);
+  }
+  .hero h1 .logotype{
+    font-family:'Bagel Fat One', cursive; font-weight:400;
+    font-size: 1.4em; color: var(--magenta);
+    display:inline-block; transform: rotate(-2deg);
+  }
+  .hero p{
+    margin-top:16px; color: var(--dim); font-size:15px; line-height:1.65;
+    max-width: 480px; font-weight:500;
+  }
+  .hero p b{ color: var(--cream); font-weight:700; }
+
+  /* ===== SECTION HEADER ROW ===== */
+  .section-row{
+    display:flex; align-items:center; justify-content:space-between;
+    flex-wrap:wrap; gap:10px;
+    margin: 4px 0 16px;
+  }
+  .section-label{
+    display:inline-flex; align-items:center;
+    font-family:'Be Vietnam Pro'; font-weight:700; font-size:12px;
+    letter-spacing:0.1em; text-transform:uppercase; color:var(--yellow);
+    border:1.5px solid var(--yellow); border-radius:100px;
+    padding:7px 16px;
+  }
+  .app-btn{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'Be Vietnam Pro'; font-weight:800; font-size:14.5px;
+    color: var(--bg); background: linear-gradient(92deg, var(--blue), #8ecbff);
+    border-radius:100px; padding:13px 26px; text-decoration:none;
+    box-shadow: 0 14px 30px -10px rgba(76,160,254,0.6);
+    transition: transform .15s ease;
+  }
+  .app-btn:hover{ transform: translateY(-2px); }
+
+  /* ===== MISSION STEPS ===== */
+  .steps{ display:flex; flex-direction:column; gap:10px; margin-bottom:30px; }
+  .step{
+    display:flex; align-items:center; gap:16px;
+    background: rgba(255,253,237,0.03);
+    border:1px solid rgba(255,253,237,0.12);
+    border-radius:16px;
+    padding:15px 18px;
+  }
+  .step-chip{
+    flex-shrink:0;
+    width:36px; height:36px; border-radius:11px;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Be Vietnam Pro'; font-weight:800; font-size:14px;
+    color: var(--bg);
+  }
+  .step:nth-child(1) .step-chip{ background: var(--pink); }
+  .step:nth-child(2) .step-chip{ background: var(--green); }
+  .step:nth-child(3) .step-chip{ background: var(--orange); }
+  .step:nth-child(4) .step-chip{ background: var(--blue); }
+
+  .step-body p{ font-size:14.5px; line-height:1.55; color:var(--cream); font-weight:600; }
+  .step-body span.tag-label{ display:block; font-size:11px; color:var(--dim); margin-top:3px; letter-spacing:0.04em; text-transform:uppercase; font-weight:500; }
+
+  /* ===== NOTE CALLOUT ===== */
+  .note{
+    background: var(--cream);
+    border-radius:18px; padding:20px 22px; margin-bottom:30px;
+    box-shadow: 0 14px 30px -14px rgba(0,0,0,0.5);
+  }
+  .note p{ font-size:14.5px; line-height:1.65; color:#1c2b25; font-weight:600; }
+  .note p b{ color:var(--magenta); font-weight:800; }
+  .tags{ display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; }
+  .tag{
+    font-size:11.5px; font-weight:700; padding:6px 13px; border-radius:100px;
+    color:#12251f;
+  }
+  .tag.good{ background: var(--green); }
+  .tag.bad{ background: var(--pink); }
+  .tag.idea{ background: var(--orange); color:#2b1a00; }
+
+  /* ===== CTA ===== */
+  .cta{ text-align:center; padding-top: 8px; }
+  .cta p{ color: var(--dim); font-size:14.5px; margin-bottom:20px; line-height:1.6; font-weight:500; }
+  .cta-btn{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'Be Vietnam Pro'; font-weight:800; font-size:15px;
+    color: var(--bg);
+    background: var(--yellow);
+    border-radius: 100px;
+    padding: 15px 32px;
+    text-decoration:none;
+    box-shadow: 0 14px 34px -10px rgba(255,247,63,0.4);
+    transition: transform .15s ease;
+  }
+  .cta-btn:hover{ transform: translateY(-2px); }
+  .cta-sub{ margin-top:14px; font-size:12px; color:var(--dim); font-weight:500; }
+
+  /* ===== FOOTER ===== */
+  footer{
+    display:flex; justify-content:space-between; align-items:center;
+    margin-top: 46px; padding-top:18px;
+    border-top:1px solid rgba(255,253,237,0.1);
+    font-size:11px; color: rgba(169,179,174,0.7); letter-spacing:0.06em;
+  }
+</style>
+</head>
+<body>
+<div class="glow-a"></div>
+<div class="glow-b"></div>
+
+<div class="wrap">
+
+  <header>
+    <div class="brand-name">Maylamdi</div>
+    <div class="header-right">
+      <div class="lang-toggle">
+        <button class="lang-btn active" onclick="setLang('vi')">VI</button>
+        <button class="lang-btn" onclick="setLang('en')">EN</button>
+      </div>
+      <div class="badge">
+        <span data-lang="vi">Hướng dẫn Test</span><span data-lang="en">Tester Brief</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="eyebrow">
+      <span data-lang="vi">Cảm ơn bạn đã tham gia thử nghiệm</span>
+      <span data-lang="en">Thanks for joining the test</span>
+    </div>
+    <h1>
+      <span data-lang="vi">Hi! Mình đang test <span class="logotype">Maylamdi</span> — app hỗ trợ làm việc nhóm với AI Assistant và tính năng game hóa.</span>
+      <span data-lang="en">Hi! I'm testing <span class="logotype">Maylamdi</span> — a team collaboration app with an AI Assistant and gamified task tracking.</span>
+    </h1>
+    <p>
+      <span data-lang="vi">Giúp team phân chia công việc <b>công bằng hơn</b>, không còn cảnh một người gánh cả nhóm.</span>
+      <span data-lang="en">It helps teams split work <b>more fairly</b> — no more one person carrying the whole group.</span>
+    </p>
+  </div>
+
+  <div class="section-row">
+    <div class="section-label">
+      <span data-lang="vi">Nhiệm vụ của bạn</span><span data-lang="en">Your mission</span>
+    </div>
+    <a class="app-btn" href="https://maylamdi.vercel.app/" target="_blank" rel="noopener">
+      <span data-lang="vi">Mở App →</span><span data-lang="en">Open App →</span>
+    </a>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-chip">1</div>
+      <div class="step-body">
+        <p><span data-lang="vi">Tạo một project và thêm team members.</span><span data-lang="en">Create a project and add your team members.</span></p>
+        <span class="tag-label"><span data-lang="vi">Bắt đầu</span><span data-lang="en">Start</span></span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-chip">2</div>
+      <div class="step-body">
+        <p><span data-lang="vi">Dùng AI Assistant để lập kế hoạch và chia task.</span><span data-lang="en">Use the AI Assistant to plan and split tasks.</span></p>
+        <span class="tag-label"><span data-lang="vi">Lên kế hoạch</span><span data-lang="en">Plan</span></span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-chip">3</div>
+      <div class="step-body">
+        <p><span data-lang="vi">Khám phá Team Workspace và hoàn thành task của bạn.</span><span data-lang="en">Explore the Team Workspace and complete your tasks.</span></p>
+        <span class="tag-label"><span data-lang="vi">Thực thi</span><span data-lang="en">Execute</span></span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-chip">4</div>
+      <div class="step-body">
+        <p><span data-lang="vi">Cùng team đánh bại Boss trong 3–5 ngày.</span><span data-lang="en">Team up to defeat the Boss within 3–5 days.</span></p>
+        <span class="tag-label"><span data-lang="vi">Về đích</span><span data-lang="en">Finish</span></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="note">
+    <p>
+      <span data-lang="vi">Cứ tự nhiên khám phá app và ghi nhận những gì bạn thấy <b>hữu ích</b>, <b>khó hiểu</b> hoặc <b>cần cải thiện</b> nhé.</span>
+      <span data-lang="en">Feel free to explore the app and jot down what feels <b>useful</b>, <b>confusing</b>, or <b>needs improving</b>.</span>
+    </p>
+    <div class="tags">
+      <span class="tag good"><span data-lang="vi">Hữu ích</span><span data-lang="en">Useful</span></span>
+      <span class="tag bad"><span data-lang="vi">Khó hiểu</span><span data-lang="en">Confusing</span></span>
+      <span class="tag idea"><span data-lang="vi">Cần cải thiện</span><span data-lang="en">Needs work</span></span>
+    </div>
+  </div>
+
+  <div class="cta">
+    <p>
+      <span data-lang="vi">Test xong, giúp mình điền survey ngắn này nha. Cảm ơn bạn 🙏</span>
+      <span data-lang="en">Once you're done testing, please fill out this short survey. Thank you! 🙏</span>
+    </p>
+    <a href="https://forms.gle/X1wt3G99eFZu1oA78" target="_blank" rel="noopener" class="cta-btn">
+      <span data-lang="vi">Điền survey ngay →</span><span data-lang="en">Fill out the survey →</span>
+    </a>
+    <div class="cta-sub">
+      <span data-lang="vi">Chỉ mất khoảng 2–3 phút</span><span data-lang="en">Takes about 2–3 minutes</span>
+    </div>
+  </div>
+
+  <footer>
+    <span>MAYLAMDI</span>
+    <span><span data-lang="vi">Vòng phản hồi Tester</span><span data-lang="en">Tester Feedback Loop</span></span>
+    <span>2026</span>
+  </footer>
+
+</div>
+
+<script>
+  function setLang(lang){
+    document.body.className = lang === 'en' ? 'lang-en' : '';
+    document.querySelectorAll('.lang-btn').forEach(function(btn){
+      btn.classList.toggle('active', btn.textContent.trim().toLowerCase() === lang);
+    });
+    document.documentElement.setAttribute('lang', lang);
+  }
+</script>
+
+</body>
+</html>
