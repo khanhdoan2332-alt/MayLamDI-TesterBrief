@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -32,12 +32,13 @@
     padding: 30px 18px 90px;
   }
 
-  /* language switching: default vi visible, en hidden */
+  /* language switching: default en visible, vi hidden */
   [data-lang="en"]{ display:none; }
   body.lang-en [data-lang="en"]{ display:inline; }
   body.lang-en [data-lang="en"].block{ display:block; }
   body.lang-en [data-lang="vi"]{ display:none; }
-  [data-lang="vi"].block{ display:block; }
+  body:not(.lang-en) [data-lang="vi"]{ display:inline; }
+  body:not(.lang-en) [data-lang="vi"].block{ display:block; }
 
   .glow-a{
     position:fixed; top:-160px; right:-160px; width:420px; height:420px;
@@ -113,7 +114,7 @@
   /* ===== SECTION HEADER ROW ===== */
   .section-row{
     display:flex; align-items:center; justify-content:space-between;
-    flex-wrap:wrap; gap:10px;
+    flex-wrap:wrap; gap:12px;
     margin: 4px 0 16px;
   }
   .section-label{
@@ -123,15 +124,33 @@
     border:1.5px solid var(--yellow); border-radius:100px;
     padding:7px 16px;
   }
+  .action-buttons{
+    display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+  }
   .app-btn{
     display:inline-flex; align-items:center; gap:8px;
-    font-family:'Be Vietnam Pro'; font-weight:800; font-size:14.5px;
+    font-family:'Be Vietnam Pro'; font-weight:800; font-size:14px;
     color: var(--bg); background: linear-gradient(92deg, var(--blue), #8ecbff);
-    border-radius:100px; padding:13px 26px; text-decoration:none;
-    box-shadow: 0 14px 30px -10px rgba(76,160,254,0.6);
-    transition: transform .15s ease;
+    border-radius:100px; padding:12px 22px; text-decoration:none;
+    box-shadow: 0 10px 25px -6px rgba(76,160,254,0.6);
+    transition: transform .15s ease, box-shadow .15s ease;
   }
-  .app-btn:hover{ transform: translateY(-2px); }
+  .app-btn:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px -4px rgba(76,160,254,0.85);
+  }
+  .survey-btn{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'Be Vietnam Pro'; font-weight:800; font-size:14px;
+    color: var(--bg); background: linear-gradient(92deg, var(--yellow), var(--orange));
+    border-radius:100px; padding:12px 22px; text-decoration:none;
+    box-shadow: 0 10px 25px -6px rgba(255,247,63,0.5);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .survey-btn:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px -4px rgba(254,170,1,0.75);
+  }
 
   /* ===== MISSION STEPS ===== */
   .steps{ display:flex; flex-direction:column; gap:10px; margin-bottom:30px; }
@@ -200,7 +219,7 @@
   }
 </style>
 </head>
-<body>
+<body class="lang-en">
 <div class="glow-a"></div>
 <div class="glow-b"></div>
 
@@ -210,8 +229,8 @@
     <div class="brand-name">Maylamdi</div>
     <div class="header-right">
       <div class="lang-toggle">
-        <button class="lang-btn active" onclick="setLang('vi')">VI</button>
-        <button class="lang-btn" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" onclick="setLang('vi')">VI</button>
+        <button class="lang-btn active" onclick="setLang('en')">EN</button>
       </div>
       <div class="badge">
         <span data-lang="vi">Hướng dẫn Test</span><span data-lang="en">Tester Brief</span>
@@ -238,9 +257,14 @@
     <div class="section-label">
       <span data-lang="vi">Nhiệm vụ của bạn</span><span data-lang="en">Your mission</span>
     </div>
-    <a class="app-btn" href="https://maylamdi.vercel.app/" target="_blank" rel="noopener">
-      <span data-lang="vi">Mở App →</span><span data-lang="en">Open App →</span>
-    </a>
+    <div class="action-buttons">
+      <a class="app-btn" href="https://maylamdi.vercel.app/" target="_blank" rel="noopener">
+        <span data-lang="vi">Mở App →</span><span data-lang="en">Open App →</span>
+      </a>
+      <a class="survey-btn" href="https://forms.gle/X1wt3G99eFZu1oA78" target="_blank" rel="noopener">
+        <span data-lang="vi">Điền survey ngay →</span><span data-lang="en">Take survey →</span>
+      </a>
+    </div>
   </div>
 
   <div class="steps">
@@ -288,8 +312,8 @@
 
   <div class="cta">
     <p>
-      <span data-lang="vi">Test xong, giúp mình điền survey ngắn này nha. Cảm ơn bạn 🙏</span>
-      <span data-lang="en">Once you're done testing, please fill out this short survey. Thank you! 🙏</span>
+      <span data-lang="vi">Test xong, giúp mình điền survey ngắn này nha. Cảm ơn bạn.</span>
+      <span data-lang="en">Once you're done testing, please fill out this short survey. Thank you!</span>
     </p>
     <a href="https://forms.gle/X1wt3G99eFZu1oA78" target="_blank" rel="noopener" class="cta-btn">
       <span data-lang="vi">Điền survey ngay →</span><span data-lang="en">Fill out the survey →</span>
@@ -309,7 +333,7 @@
 
 <script>
   function setLang(lang){
-    document.body.className = lang === 'en' ? 'lang-en' : '';
+    document.body.className = lang === 'en' ? 'lang-en' : 'lang-vi';
     document.querySelectorAll('.lang-btn').forEach(function(btn){
       btn.classList.toggle('active', btn.textContent.trim().toLowerCase() === lang);
     });
